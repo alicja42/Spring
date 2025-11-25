@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>add</title>
+    </head>
+    <body>
+        <h1>add new driver</h1>
+
+        <form th:action="@{/add}" th:object="${person}" method="post">
+            <input type="text" th:field="*{firstName}" /><br>
+            <input type="text" th:field="*{familyName}" /><br>
+            <button type="submit">save</button>
+        </form>
+        <a href="/">back to list</a>
+    </body>
+</html>
