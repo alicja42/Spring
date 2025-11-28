@@ -1,13 +1,13 @@
-package com.example.listaludzi;
+package com.example.lab10;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ListaludziApplication {
+public class Lab10Application {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ListaludziApplication.class, args);
+		SpringApplication.run(Lab10Application.class, args);
 	}
 
 }

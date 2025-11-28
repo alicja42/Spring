@@ -1,0 +1,110 @@
+###
+# 1. POST - dodawanie miasta
+POST http://localhost:52367/api/locations
+Content-Type: application/json
+
+{
+  "country": "England",
+  "city": "London"
+}
+
+###
+GET http://localhost:52367/api/locations
+
+
+###
+# 2. POST - kolejne miasto
+POST http://localhost:52367/api/locations
+Content-Type: application/json
+
+{
+  "country": "Azerbaijan",
+  "city": "Baku"
+}
+
+###
+GET http://localhost:52367/api/locations
+
+
+###
+# 3. wszystkie po miescie szukanie
+GET http://localhost:52367/api/locations/search/findByCity?city=Baku
+
+
+###
+# 4. wszystko po kraju
+GET http://localhost:52367/api/locations/search/findByCountry?country=England
+
+
+###
+# 6. POST - pomiar dodwanie
+POST http://localhost:52367/api/meteos
+Content-Type: application/json
+
+{
+  "date": "2025-11-27",
+  "temperature": 12,
+  "location": "http://localhost:52367/api/locations/1"
+}
+
+###
+# 7. POST - pomiar dodwanie
+POST http://localhost:52367/api/meteos
+Content-Type: application/json
+
+{
+  "date": "2025-11-28",
+  "temperature": 15,
+  "location": "http://localhost:52367/api/locations/1"
+}
+
+###
+GET http://localhost:52367/api/meteos
+
+
+###
+# 8. ta dluga funkcja szukanie 
+GET http://localhost:52367/api/meteos/search/findByDateGreaterThanEqualAndLocation?date=2025-11-27&location=http://localhost:52367/api/locations/1&page=0&size=10
+
+
+###
+# 9. PUT - aktualizacja lokalizacji
+PUT http://localhost:52367/api/locations/1
+Content-Type: application/json
+
+{
+  "country": "Azerbaijan",
+  "city": "BAKU"
+}
+
+###
+GET http://localhost:52367/api/locations/1
+
+
+###
+# 10. PATCH - update kawalka
+PATCH http://localhost:52367/api/locations/1
+Content-Type: application/json
+
+{
+  "city": "Baku"
+}
+
+###
+GET http://localhost:52367/api/locations/1
+
+
+###
+# 11. DELETE - usuwanie pomiaru
+DELETE http://localhost:52367/api/meteos/7
+
+###
+GET http://localhost:52367/api/meteos
+
+
+###
+# 12. DELETE - usuwanie lokalizacji 
+DELETE http://localhost:52367/api/locations/6
+
+###
+GET http://localhost:52367/api/locations

@@ -1,0 +1,5 @@
+com/example/lab10/model/Location.class
+com/example/lab10/Lab10Application.class
+com/example/lab10/model/Meteo.class
+com/example/lab10/repository/LocationRepository.class
+com/example/lab10/repository/MeteoRepository.class
